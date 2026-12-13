@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chúc mừng sinh nhật Minh Khánh</title>
+  <meta name="claude:search" content="Thiệp sinh nhật điện tử cuộn từ đêm sang ngày: thắp dãy đèn lồng lụa xếp thành tên, xem hai tấm ảnh, đọc lá thư viết tay trên giấy ô li, rồi thổi nến cho pháo hoa và đèn trời bay lên. Birthday e-card with lanterns, cake, candles and fireworks.">
+  <meta name="description" content="Một tấm thiệp thắp đèn mừng sinh nhật Minh Khánh.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#100e26">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Có một tấm thiệp đang chờ Minh Khánh">
+  <meta property="og:description" content="Mở ra rồi thắp đèn lên nhé.">
+  <meta property="og:url" content="https://hainguyen752004.github.io/CHUCMUNGSINHNHATANHKHANH/">
+  <meta property="og:image" content="https://hainguyen752004.github.io/CHUCMUNGSINHNHATANHKHANH/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23100e26'/%3E%3Cpath d='M32 6v8' stroke='%23fff6ea' stroke-width='2'/%3E%3Cpath d='M26 14h12c12 4 14 20 4 30-3 3-4 5-4 6H26c0-1-1-3-4-6-10-10-8-26 4-30z' fill='%23f28c28'/%3E%3Cpath d='M32 50v10' stroke='%23f6c445' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/fraunces-latin-full-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-vietnamese-full-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.className = 'js is-locked';</script>
+</head>
+<body>
+
+  <!-- Nền trời: đổi màu theo đoạn đang xem (đêm, bình minh, ngày, hoàng hôn, đêm) -->
+  <div class="sky" aria-hidden="true">
+    <canvas id="sky"></canvas>
+    <div class="sky__glow"></div>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="torch" aria-hidden="true"></div>
+
+  <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Tắt nhạc" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="sound__box" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>
+      <path class="sound__wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>
+      <path class="sound__off" d="M16 9.5l5 5m0-5l-5 5"/>
+    </svg>
+  </button>
+
+  <!--
+    SỬA NỘI DUNG Ở ĐÂY
+    - data-name: tên hiện trên dãy đèn lồng (mỗi chữ một chiếc đèn, mỗi từ một dây).
+    - Các câu chữ nằm ngay trong từng <section> bên dưới, sửa trực tiếp là được.
+  -->
+  <main id="card" data-name="Minh Khánh">
+
+    <!-- 1. Thắp đèn -->
+    <section class="hero" id="hero">
+      <h1 class="vh">Chúc mừng sinh nhật Minh Khánh</h1>
+      <div class="hero__top" aria-hidden="true">
+        <p class="hero__greet">Chúc mừng sinh nhật</p>
+      </div>
+      <div class="cords" id="cords" aria-hidden="true"></div>
+      <div class="hero__foot">
+        <div class="hero__action">
+          <p class="hero__prompt">Trời tối rồi. Thắp đèn lên nào.</p>
+          <button class="btn" id="light" type="button">
+            <svg class="btn__flame" viewBox="0 0 16 22" aria-hidden="true"><path d="M8 1c3.4 4.3 6 7.6 6 11.6A6 6 0 0 1 2 12.6C2 9.8 3.6 8 5 6.2c.6 2 1.4 2.8 2.4 3.2C7 6.4 7.2 3.6 8 1z"/></svg>
+            Thắp đèn
+          </button>
+        </div>
+        <a class="cue" id="cue" href="#dem">
+          <span>Kéo xuống xem tiếp</span>
+          <span class="cue__line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. Ảnh đêm đèn lồng -->
+    <section class="scene scene--night" id="dem">
+      <div class="scene__pin">
+        <div class="drifts" aria-hidden="true"></div>
+        <div class="scene__layout">
+          <figure class="frame frame--night">
+            <span class="frame__ring" aria-hidden="true"></span>
+            <div class="frame__tilt" data-tilt>
+              <div class="frame__clip">
+                <img src="assets/photos/dem-den-long.jpg" width="1086" height="1448" decoding="async"
+                     alt="Ảnh buổi tối, ngồi giữa những chiếc đèn lồng lụa màu cam, vàng, tím và đỏ">
+                <span class="frame__glare" aria-hidden="true"></span>
+              </div>
+            </div>
+          </figure>
+          <div class="scene__text">
+            <h2 class="title">Hôm nay phố lên đèn<br>là vì anh Khánh.</h2>
+            <p class="hand note">đèn nào cũng phải nhường một chút</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Trời sáng -->
+    <section class="dawn" id="binh-minh">
+      <div class="dawn__pin">
+        <div class="dawn__sun" aria-hidden="true"></div>
+        <p class="dawn__line dawn__line--night">Qua một đêm,<br>anh Khánh thêm một tuổi.</p>
+        <p class="dawn__line dawn__line--day">Thêm tuổi mới,<br>thêm rực rỡ.</p>
+      </div>
+    </section>
+
+    <!-- 4. Ảnh vườn cẩm tú cầu -->
+    <section class="scene scene--garden" id="vuon">
+      <div class="scene__pin">
+        <div class="scene__layout scene__layout--flip">
+          <figure class="lace" data-tilt>
+            <svg class="bow" viewBox="0 0 120 84" aria-hidden="true">
+              <defs>
+                <linearGradient id="bowG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#c22a45"/><stop offset=".55" stop-color="#9b1b30"/><stop offset="1" stop-color="#6e1022"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#bowG)" d="M57 46c-4 12-9 22-19 34l15-3c4-9 7-18 9-29zM63 46c4 12 9 22 19 34l-15-3c-4-9-7-18-9-29z"/>
+              <path fill="url(#bowG)" d="M60 36C44 12 12 4 8 24c-4 20 28 26 52 16zM60 36c16-24 48-32 52-12 4 20-28 26-52 16z"/>
+              <path fill="none" stroke="#5a0c1b" stroke-width="1.6" stroke-linecap="round" opacity=".55" d="M52 34C40 24 26 20 18 26M68 34c12-10 26-14 34-8"/>
+              <rect x="51" y="28" width="18" height="20" rx="6" fill="#7d1427"/>
+              <path fill="none" stroke="#c9566b" stroke-width="1.2" stroke-linecap="round" opacity=".7" d="M56 32v12M64 32v12"/>
+            </svg>
+            <div class="lace__mat">
+              <div class="lace__photo">
+                <img class="lace__full" src="assets/photos/vuon-hoa.jpg" width="1080" height="1440" decoding="async"
+                     alt="Ảnh ban ngày trong vườn, váy nhung đỏ tay ren trắng, ngồi bên đài phun nước giữa những khóm cẩm tú cầu">
+                <div class="strips" aria-hidden="true">
+                  <div class="strip" style="--i:0"><img src="assets/photos/vuon-hoa.jpg" alt=""></div>
+                  <div class="strip" style="--i:1"><img src="assets/photos/vuon-hoa.jpg" alt=""></div>
+                  <div class="strip" style="--i:2"><img src="assets/photos/vuon-hoa.jpg" alt=""></div>
+                  <div class="strip" style="--i:3"><img src="assets/photos/vuon-hoa.jpg" alt=""></div>
+                  <div class="strip" style="--i:4"><img src="assets/photos/vuon-hoa.jpg" alt=""></div>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <div class="scene__text">
+            <h2 class="title">Tuổi mới, cứ tươi như hoa thế này nhé.</h2>
+            <p class="hand note">nụ cười này, giữ nguyên nha</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Lá thư viết tay trên giấy ô li -->
+    <section class="letter" id="thu">
+      <article class="paper">
+        <p>Gửi anh Khánh,</p>
+        <p>Chúc tuổi mới lúc nào cũng cười tươi như trong hình.</p>
+        <p>Ăn ngon, ngủ kỹ, đi thật nhiều nơi đẹp.</p>
+        <p>Muốn gì được nấy, mà chưa được thì cũng sắp được.</p>
+        <p>Và cứ rực rỡ theo cách của riêng mình.</p>
+        <p class="paper__end">Sinh nhật vui vẻ nha!</p>
+      </article>
+    </section>
+
+    <div class="dusk" aria-hidden="true"></div>
+
+    <!-- 6. Bánh, nến và pháo hoa -->
+    <section class="finale" id="banh">
+      <div class="finale__lanterns" aria-hidden="true"></div>
+      <div class="finale__inner">
+        <div class="finale__head">
+          <h2 class="finale__title">Ước một điều đi,<br>rồi thổi nến.</h2>
+          <div class="finale__wish" aria-live="polite">
+            <p class="finale__big">Chúc mừng sinh nhật,<br>anh Khánh!</p>
+            <p class="hand note">điều ước đang bay lên rồi đó</p>
+          </div>
+        </div>
+
+        <div class="cake" id="cake" style="--lean:0">
+          <div class="cake__glow" aria-hidden="true"></div>
+          <svg class="cake__svg" viewBox="0 0 320 300" role="img" aria-label="Bánh sinh nhật hai tầng cắm năm cây nến">
+            <defs>
+              <linearGradient id="velvet" x1="0" x2="1"><stop offset="0" stop-color="#6e1022"/><stop offset=".45" stop-color="#b3213a"/><stop offset="1" stop-color="#641020"/></linearGradient>
+              <linearGradient id="cream" x1="0" x2="1"><stop offset="0" stop-color="#e6d6bf"/><stop offset=".45" stop-color="#fff6ea"/><stop offset="1" stop-color="#dccab1"/></linearGradient>
+              <radialGradient id="flameG" cx=".5" cy=".72" r=".75"><stop offset="0" stop-color="#fffbe2"/><stop offset=".42" stop-color="#ffcf55"/><stop offset="1" stop-color="#f2711c"/></radialGradient>
+              <radialGradient id="flameHalo"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="160" cy="278" rx="152" ry="13" fill="#d9c8ad"/>
+            <ellipse cx="160" cy="275" rx="152" ry="13" fill="#fff6ea"/>
+            <ellipse cx="160" cy="274" rx="126" ry="8" fill="#2a1030" opacity=".28"/>
+            <!-- tầng dưới: nhung đỏ viền ren -->
+            <path fill="url(#velvet)" d="M40 182h240v80a12 12 0 0 1-12 12H52a12 12 0 0 1-12-12z"/>
+            <path fill="url(#cream)" d="M40 180h240v14q-12 18-24 0q-12 18-24 0q-12 18-24 0q-12 18-24 0q-12 18-24 0q-12 18-24 0q-12 18-24 0q-12 18-24 0q-12 18-24 0q-12 18-24 0z"/>
+            <g fill="#fff6ea" opacity=".9">
+              <circle cx="52" cy="212" r="2.2"/><circle cx="76" cy="212" r="2.2"/><circle cx="100" cy="212" r="2.2"/><circle cx="124" cy="212" r="2.2"/><circle cx="148" cy="212" r="2.2"/><circle cx="172" cy="212" r="2.2"/><circle cx="196" cy="212" r="2.2"/><circle cx="220" cy="212" r="2.2"/><circle cx="244" cy="212" r="2.2"/><circle cx="268" cy="212" r="2.2"/>
+            </g>
+            <!-- tầng trên: kem trắng thắt ruy băng nhung -->
+            <path fill="url(#cream)" d="M84 128a10 10 0 0 1 10-10h132a10 10 0 0 1 10 10v54H84z"/>
+            <rect x="84" y="152" width="152" height="11" fill="url(#velvet)"/>
+            <!-- cẩm tú cầu trên bậc bánh -->
+            <g class="cake__florets">
+              <g transform="translate(92 178)"><circle cx="-4" cy="0" r="4.4" fill="#a9c6ec"/><circle cx="4" cy="0" r="4.4" fill="#bcd3f1"/><circle cx="0" cy="-4" r="4.4" fill="#c9b6ea"/><circle cx="0" cy="4" r="4.4" fill="#a9c6ec"/><circle r="1.4" fill="#fff6ea"/></g>
+              <g transform="translate(106 181)"><circle cx="-3.6" cy="0" r="4" fill="#f2c6d8"/><circle cx="3.6" cy="0" r="4" fill="#f7d7e3"/><circle cx="0" cy="-3.6" r="4" fill="#f2c6d8"/><circle cx="0" cy="3.6" r="4" fill="#eab3ca"/><circle r="1.3" fill="#fff6ea"/></g>
+              <g transform="translate(228 178)"><circle cx="-4" cy="0" r="4.4" fill="#c9b6ea"/><circle cx="4" cy="0" r="4.4" fill="#a9c6ec"/><circle cx="0" cy="-4" r="4.4" fill="#bcd3f1"/><circle cx="0" cy="4" r="4.4" fill="#a9c6ec"/><circle r="1.4" fill="#fff6ea"/></g>
+              <g transform="translate(214 181)"><circle cx="-3.6" cy="0" r="4" fill="#f7d7e3"/><circle cx="3.6" cy="0" r="4" fill="#f2c6d8"/><circle cx="0" cy="-3.6" r="4" fill="#eab3ca"/><circle cx="0" cy="3.6" r="4" fill="#f2c6d8"/><circle r="1.3" fill="#fff6ea"/></g>
+            </g>
+            <!-- nến -->
+            <g class="candle" transform="translate(112 118)"><rect x="-4" y="-32" width="8" height="32" rx="2" fill="#f28c28"/><path d="M-4-24l8-5M-4-14l8-5M-4-4l8-5" stroke="#fff6ea" stroke-width="1.6" opacity=".7"/><path d="M0-32v-6" stroke="#3a2a2a" stroke-width="1.4" stroke-linecap="round"/><g transform="translate(0 -38)"><circle class="flame__halo" r="24" cy="-10" fill="url(#flameHalo)"/><g class="flame"><g class="flame__lean"><path class="flame__shape" fill="url(#flameG)" d="M0-24C7-13 8-5 0 0-8-5-7-13 0-24z"/></g></g></g></g>
+            <g class="candle" transform="translate(136 118)"><rect x="-4" y="-42" width="8" height="42" rx="2" fill="#9a4fc4"/><path d="M-4-34l8-5M-4-24l8-5M-4-14l8-5M-4-4l8-5" stroke="#fff6ea" stroke-width="1.6" opacity=".7"/><path d="M0-42v-6" stroke="#3a2a2a" stroke-width="1.4" stroke-linecap="round"/><g transform="translate(0 -48)"><circle class="flame__halo" r="24" cy="-10" fill="url(#flameHalo)"/><g class="flame"><g class="flame__lean"><path class="flame__shape" fill="url(#flameG)" d="M0-24C7-13 8-5 0 0-8-5-7-13 0-24z"/></g></g></g></g>
+            <g class="candle" transform="translate(160 118)"><rect x="-4" y="-36" width="8" height="36" rx="2" fill="#f6c445"/><path d="M-4-28l8-5M-4-18l8-5M-4-8l8-5" stroke="#fff6ea" stroke-width="1.6" opacity=".8"/><path d="M0-36v-6" stroke="#3a2a2a" stroke-width="1.4" stroke-linecap="round"/><g transform="translate(0 -42)"><circle class="flame__halo" r="24" cy="-10" fill="url(#flameHalo)"/><g class="flame"><g class="flame__lean"><path class="flame__shape" fill="url(#flameG)" d="M0-24C7-13 8-5 0 0-8-5-7-13 0-24z"/></g></g></g></g>
+            <g class="candle" transform="translate(184 118)"><rect x="-4" y="-44" width="8" height="44" rx="2" fill="#e23d2e"/><path d="M-4-36l8-5M-4-26l8-5M-4-16l8-5M-4-6l8-5" stroke="#fff6ea" stroke-width="1.6" opacity=".7"/><path d="M0-44v-6" stroke="#3a2a2a" stroke-width="1.4" stroke-linecap="round"/><g transform="translate(0 -50)"><circle class="flame__halo" r="24" cy="-10" fill="url(#flameHalo)"/><g class="flame"><g class="flame__lean"><path class="flame__shape" fill="url(#flameG)" d="M0-24C7-13 8-5 0 0-8-5-7-13 0-24z"/></g></g></g></g>
+            <g class="candle" transform="translate(208 118)"><rect x="-4" y="-34" width="8" height="34" rx="2" fill="#a9c6ec"/><path d="M-4-26l8-5M-4-16l8-5M-4-6l8-5" stroke="#fff6ea" stroke-width="1.6" opacity=".8"/><path d="M0-34v-6" stroke="#3a2a2a" stroke-width="1.4" stroke-linecap="round"/><g transform="translate(0 -40)"><circle class="flame__halo" r="24" cy="-10" fill="url(#flameHalo)"/><g class="flame"><g class="flame__lean"><path class="flame__shape" fill="url(#flameG)" d="M0-24C7-13 8-5 0 0-8-5-7-13 0-24z"/></g></g></g></g>
+          </svg>
+        </div>
+
+        <div class="finale__foot">
+          <div class="finale__actions">
+            <button class="btn" id="blow" type="button">Thổi nến</button>
+            <button class="textbtn" id="mic" type="button">Thổi thật bằng micro</button>
+            <p class="finale__hint" id="hint" role="status"></p>
+          </div>
+          <div class="finale__after">
+            <button class="btn" id="relight" type="button">Thắp lại nến</button>
+            <button class="textbtn" id="replay" type="button">Xem lại từ đầu</button>
+          </div>
+        </div>
+        <p class="finale__sign">Thiệp này làm riêng cho Minh Khánh.</p>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">Thiệp này cần bật JavaScript để thắp đèn.</p></noscript>
+
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/SplitText.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/lanterns.js" defer></script>
+  <script src="js/fx.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
