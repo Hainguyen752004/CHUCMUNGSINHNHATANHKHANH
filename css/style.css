@@ -419,7 +419,7 @@ main { position: relative; z-index: 1; }
 .skyl .lantern { width: 100%; margin: 0; cursor: default; }
 .finale__inner {
   position: relative; z-index: 1; min-height: var(--vh);
-  display: grid; grid-template-rows: auto 1fr auto auto; justify-items: center; align-items: center;
+  display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center;
   gap: clamp(.75rem, 2.4vh, 1.75rem);
   padding: max(clamp(3.4rem, 9vh, 4.2rem), env(safe-area-inset-top)) 1.25rem max(1.1rem, env(safe-area-inset-bottom));
 }
@@ -467,11 +467,12 @@ main { position: relative; z-index: 1; }
 .finale__foot > * { grid-area: 1 / 1; }
 .finale__actions, .finale__after { display: grid; justify-items: center; gap: .35rem; }
 .finale__after { visibility: hidden; opacity: 0; }
+.finale .btn { background: rgba(16, 14, 38, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.finale .textbtn { text-shadow: 0 1px 8px rgba(11, 9, 32, .9); }
 .finale__hint { min-height: 1.5em; font-size: .95rem; opacity: .85; max-width: 22em; }
 @media (min-width: 56rem) {
   .finale__inner { padding-top: max(2.5rem, env(safe-area-inset-top)); }
 }
-.finale__sign { font-size: .95rem; opacity: .62; font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1; }
 
 /* ==========================================================================
    Giảm chuyển động: bỏ ghim cuộn, hiện sẵn mọi thứ

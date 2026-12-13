@@ -263,22 +263,29 @@
   function sceneLetter() {
     var paper = $('.paper');
     if (RM) return;
-    var tl = gsap.timeline({ paused: true }), t = 0;
+    var queue = [], busy = false;
+    function next() {
+      if (busy || !queue.length) return;
+      busy = true;
+      queue.shift().eventCallback('onComplete', function () { busy = false; next(); }).play();
+    }
     $$('p', paper).forEach(function (p) {
       var s = SplitText.create(p, { type: 'words', wordsClass: 'w' });
+      var tl = gsap.timeline({ paused: true }), t = 0;
+      gsap.set(s.words, { clipPath: HIDE });
       s.words.forEach(function (w) {
-        var d = Math.max(.12, w.textContent.length * .042);
-        tl.fromTo(w, { clipPath: HIDE }, { clipPath: SHOW, duration: d, ease: 'none' }, t);
+        var d = Math.max(.08, w.textContent.length * .027);
+        tl.to(w, { clipPath: SHOW, duration: d, ease: 'none' }, t);
         t += d * .9;
-        if (/[.,!]$/.test(w.textContent)) t += .16;
+        if (/[.,!]$/.test(w.textContent)) t += .12;
       });
-      t += .3;
+      tl.to({}, { duration: .25 });
+      ScrollTrigger.create({ trigger: p, start: 'top 82%', once: true, onEnter: function () { queue.push(tl); next(); } });
     });
     gsap.fromTo(paper, { rotate: 4, y: 70, opacity: 0 }, {
       rotate: -1.4, y: 0, opacity: 1, duration: 1.3, ease: 'expo.out',
       scrollTrigger: { trigger: paper, start: 'top 88%', toggleActions: 'play none none reverse' }
     });
-    ScrollTrigger.create({ trigger: paper, start: 'top 58%', once: true, onEnter: function () { tl.play(); } });
   }
 
   /* ---------- bánh, nến, pháo hoa ---------- */
@@ -310,7 +317,9 @@
       var wrap = document.createElement('div');
       var z = gsap.utils.random(.35, 1);
       wrap.className = 'skyl';
-      wrap.style.cssText = '--x:' + gsap.utils.random(2, 88).toFixed(1) + '%;--w:' + (4 + z * 7).toFixed(1) + 'vmin;--b:' + ((1 - z) * 3).toFixed(1) + 'px';
+      // đèn trời bay ở hai bên, chừa khoảng giữa cho lời chúc và nút bấm
+      var x = i % 2 ? gsap.utils.random(1, 24) : gsap.utils.random(66, 89);
+      wrap.style.cssText = '--x:' + x.toFixed(1) + '%;--w:' + (4 + z * 7).toFixed(1) + 'vmin;--b:' + ((1 - z) * 3).toFixed(1) + 'px';
       wrap._z = z;
       wrap.appendChild(L.el);
       holder.appendChild(wrap);
